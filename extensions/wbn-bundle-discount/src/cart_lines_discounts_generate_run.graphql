@@ -1,0 +1,37 @@
+query CartInput {
+  cart {
+    lines {
+      id
+      quantity
+      cost {
+        totalAmount {
+          amount
+          currencyCode
+        }
+      }
+      merchandise {
+        ... on ProductVariant {
+          id
+          product {
+            id
+            inCollections(ids: [
+              "gid://shopify/Collection/310063661174", 
+              "gid://shopify/Collection/310063759478"
+            ]) {
+              collectionId
+              isMember
+            }
+          }
+        }
+      }
+    }
+  }
+  shop {
+    enableBundleOffer: metafield(namespace: "custom", key: "enable_bundle_offer") {
+      jsonValue
+    }
+    bundle: metafield(namespace: "custom", key: "bundle") {
+      jsonValue
+    }
+  }
+}

@@ -26,6 +26,12 @@ export function cartLinesDiscountsGenerateRun(input) {
   let remainingLines = [...input.cart.lines];
 
   for (const rule of bundleRules) {
+    const isRuleActive = rule.active === "true" || rule.active === true;
+    if (!isRuleActive) {
+      console.log(`Skipping inactive rule: ${rule.name || 'unnamed'}`);
+      continue;
+    }
+
     const { eligibleLines } = findEligibleLines(remainingLines, rule.collectionId);
 
     if (!eligibleLines.length) {

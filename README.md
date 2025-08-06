@@ -135,7 +135,8 @@ The `custom.bundle` metafield must be a valid JSON object with a single key, `bu
       "collectionId": "gid://shopify/Collection/310063661174",
       "quantity": 3,
       "flatPrice": 3000,
-      "message": "3-Item Bundle Deal!"
+      "message": "3-Item Bundle Deal!",
+      "active" : true
     },
     {
       "discountType": "percentage",
@@ -143,7 +144,8 @@ The `custom.bundle` metafield must be a valid JSON object with a single key, `bu
       "collectionId": "gid://shopify/Collection/310063759478",
       "quantity": 4,
       "percentage": 20,
-      "message": "20% Off 4-Item Bundle"
+      "message": "20% Off 4-Item Bundle",
+      "active" : false
     },
     {
       "discountType": "fixed_amount",
@@ -151,7 +153,8 @@ The `custom.bundle` metafield must be a valid JSON object with a single key, `bu
       "collectionId": "gid://shopify/Collection/ANOTHER_ID",
       "quantity": 2,
       "fixedAmount": 1000,
-      "message": "₹1000 Off 2 T-Shirts"
+      "message": "₹1000 Off 2 T-Shirts",
+      "active" : true
     }
   ]
 }
@@ -165,3 +168,4 @@ The `custom.bundle` metafield must be a valid JSON object with a single key, `bu
 - **quantity**: The number of items required to form the bundle.
 - **flatPrice / percentage / fixedAmount**: The value for the discount. Only include the one that matches the discountType.
 - **message**: The message that will appear on the discounted line items at checkout.
+- - **active**: A flag to enable or disable the bundle rule functionality. If false, no  processing should occur for this specific rule.

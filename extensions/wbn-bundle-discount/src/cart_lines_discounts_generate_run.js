@@ -15,8 +15,10 @@ export function cartLinesDiscountsGenerateRun(input) {
     return { operations: [] };
   }
   
-  const bundleRules = input.shop?.bundle?.jsonValue?.bundles || [];
-  
+  // const bundleRules = input.shop?.bundle?.jsonValue?.bundles || [];
+  const bundleRules = [...(input.shop?.bundle?.jsonValue?.bundles || [])]
+  .sort((a, b) => (Number(b?.quantity) || 0) - (Number(a?.quantity) || 0));
+
   if (bundleRules.length === 0) {
     console.log("No bundle rules found in metafields");
     return { operations: [] };

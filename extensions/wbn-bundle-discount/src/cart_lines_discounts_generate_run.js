@@ -154,7 +154,9 @@ function calculateBestDiscount(eligibleLines, rule, bundlesCount) {
         }
       }
     };
-  });
+  }).filter(discount => discount !== null);
 
-  return { lineDiscounts, bundledLineIds };
+  const actuallyDiscountedLineIds = new Set(lineDiscounts.map(discount => discount.targets[0].cartLine.id));
+
+  return { lineDiscounts, bundledLineIds: actuallyDiscountedLineIds };
 }
